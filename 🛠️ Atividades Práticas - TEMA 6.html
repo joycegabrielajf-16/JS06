@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)https://almeida-cma.github.io/js06/atividades.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛠️ Atividades Práticas - TEMA 6</title>
+    <style>
+        /* ============================================================
+           ESTILOS GERAIS
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #fff;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #f5576c;
+            margin-bottom: 15px;
+            border-left: 5px solid #f5576c;
+            padding-left: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card h3 {
+            color: #c0397a;
+            margin: 15px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: #2c3e50;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        /* ============================================================
+           DESTAQUES
+           ============================================================ */
+        .highlight-box {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin: 8px 0;
+        }
+
+        .highlight-box.yellow {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+
+        .highlight-box.blue {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .highlight-box.green {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .highlight-box.orange {
+            background: #ffe5cc;
+            border-left: 4px solid #fd7e14;
+        }
+
+        .highlight-box.red {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+
+        .highlight-box.purple {
+            background: #e8d5f5;
+            border-left: 4px solid #6f42c1;
+        }
+
+        /* ============================================================
+           ATIVIDADES
+           ============================================================ */
+        .atividade {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s;
+        }
+
+        .atividade:hover {
+            border-color: #f5576c;
+        }
+
+        .atividade .numero {
+            display: inline-block;
+            background: #f5576c;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+
+        .atividade .titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            display: inline-block;
+        }
+
+        .atividade .enunciado {
+            margin: 12px 0;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #f5576c;
+        }
+
+        .atividade .enunciado code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .atividade .exemplo-codigo {
+            background: #f0f0f0;
+            color: #1a1a2e;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            line-height: 1.8;
+            margin: 8px 0;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+        }
+
+        .atividade .exemplo-codigo .comment {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .atividade .exemplo-codigo .keyword {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .atividade .exemplo-codigo .string {
+            color: #28a745;
+        }
+
+        .atividade .exemplo-codigo .number {
+            color: #fd7e14;
+        }
+
+        .atividade .exemplo-codigo .operator {
+            color: #dc3545;
+        }
+
+        .atividade .exemplo-codigo .function {
+            color: #007bff;
+        }
+
+        .atividade .saida-esperada {
+            background: #d4edda;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            border-left: 4px solid #28a745;
+        }
+
+        .atividade .saida-esperada strong {
+            color: #1e7e34;
+        }
+
+        /* ============================================================
+           CAMPO DE RESPOSTA
+           ============================================================ */
+        .campo-resposta {
+            margin: 12px 0;
+        }
+
+        .campo-resposta label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .campo-resposta textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            resize: vertical;
+            min-height: 60px;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .campo-resposta textarea:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.2);
+        }
+
+        .campo-resposta textarea.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .campo-resposta textarea.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .campo-resposta textarea.disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* ============================================================
+           BOTÕES
+           ============================================================ */
+        .btn {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            margin: 4px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-sm {
+            padding: 6px 16px;
+            font-size: 0.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        /* ============================================================
+           RESULTADO
+           ============================================================ */
+        .resultado-item {
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .resultado-item.correct {
+            color: #28a745;
+        }
+
+        .resultado-item.wrong {
+            color: #dc3545;
+        }
+
+        .resultado-item .sugestao {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-left: 20px;
+            font-family: 'Courier New', monospace;
+            background: #f8f9fa;
+            padding: 4px 10px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #f5576c;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #f5576c;
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f5576c;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-top:hover {
+            transform: scale(1.05);
+        }
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+        @media (max-width: 768px) {
+            .card {
+                padding: 18px;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            .header {
+                padding: 20px;
+            }
+            .atividade {
+                padding: 15px;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-group .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .badge {
+                font-size: 0.65rem;
+                padding: 3px 10px;
+            }
+            .atividade .exemplo-codigo {
+                font-size: 0.7rem;
+                padding: 10px;
+            }
+            .campo-resposta textarea {
+                font-size: 0.75rem;
+                min-height: 50px;
+            }
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .badge {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body {
+                background: white !important;
+                padding: 10px !important;
+            }
+            .container {
+                max-width: 100% !important;
+            }
+            .btn-top {
+                display: none !important;
+            }
+            .highlight-box {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .atividade {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #ddd;
+            }
+            .atividade .exemplo-codigo {
+                background: #f5f5f5;
+                color: #1a1a2e;
+            }
+            .atividade .exemplo-codigo .comment {
+                color: #6c757d;
+            }
+            .atividade .exemplo-codigo .keyword {
+                color: #d63384;
+            }
+            .atividade .exemplo-codigo .string {
+                color: #28a745;
+            }
+            .atividade .exemplo-codigo .number {
+                color: #fd7e14;
+            }
+            .atividade .exemplo-codigo .operator {
+                color: #dc3545;
+            }
+            .atividade .exemplo-codigo .function {
+                color: #007bff;
+            }
+            .campo-resposta textarea {
+                border: 1px solid #ddd !important;
+            }
+            .campo-resposta textarea.correct {
+                background: #d4edda !important;
+            }
+            .campo-resposta textarea.wrong {
+                background: #f8d7da !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ============================================================
+        HEADER
+        ============================================================ -->
+        <div class="header">
+            <h1>🛠️ Atividades Práticas - TEMA <span>6</span></h1>
+            <p>Arrays em JavaScript</p>
+            <div class="badge-group">
+                <span class="badge">📝 7 atividades</span>
+                <span class="badge">💻 OneCompiler</span>
+                <span class="badge">📦 push | pop | shift | unshift | splice</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+        INTRODUÇÃO
+        ============================================================ -->
+        <div class="card no-print">
+            <h2>📖 Instruções</h2>
+            <p>Para cada atividade:</p>
+            <ol style="margin: 10px 0 10px 25px; color: #2c3e50; line-height: 1.8;">
+                <li>Leia o <strong>enunciado</strong> com atenção</li>
+                <li>Clique em <strong>"Abrir no OneCompiler"</strong> para escrever seu código</li>
+                <li>Execute o código e copie a <strong>saída do console</strong></li>
+                <li>Cole a saída no campo <strong>"Sua resposta"</strong></li>
+                <li>Clique em <strong>"Verificar"</strong> para corrigir</li>
+            </ol>
+            <div class="highlight-box yellow">
+                💡 <strong>DICA:</strong> Use <code>console.log()</code> para exibir os resultados no console do OneCompiler!
+            </div>
+        </div>
+
+        <!-- ============================================================
+        ATIVIDADE 1
+        ============================================================ -->
+        <div class="card">
+            <h2>📝 Atividades</h2>
+
+            <!-- ATIVIDADE 1: CRIAR ARRAY -->
+            <div class="atividade" id="atv1">
+                <div>
+                    <span class="numero">1</span>
+                    <span class="titulo">Criando um Array de Frutas</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Crie um array chamado <code>frutas</code> com os seguintes itens:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>"Maçã"</li>
+                        <li>"Banana"</li>
+                        <li>"Laranja"</li>
+                        <li>"Uva"</li>
+                    </ul>
+                    <p>Exiba o array completo no console usando <code>console.log()</code>.</p>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv1&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: criar array com colchetes</span>
+                    <span class="keyword">let</span> frutas <span class="operator">=</span> [<span class="string">"Maçã"</span>, <span class="string">"Banana"</span>, <span class="string">"Laranja"</span>, <span class="string">"Uva"</span>];
+                    <span class="function">console</span>.<span class="function">log</span>(frutas);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    ["Maçã", "Banana", "Laranja", "Uva"]
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta1" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(1)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(1)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback1" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "["Maçã", "Banana", "Laranja", "Uva"]" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                ["Maçã","Banana","Laranja","Uva"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 2: PUSH -->
+            <div class="atividade" id="atv2">
+                <div>
+                    <span class="numero">2</span>
+                    <span class="titulo">Adicionando com push()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>frutas = ["Maçã", "Banana", "Laranja"]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Adicione a fruta <strong>"Morango"</strong> ao final do array usando <code>push()</code></li>
+                        <li>Adicione a fruta <strong>"Abacaxi"</strong> ao final usando <code>push()</code></li>
+                        <li>Exiba o array atualizado no console</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv2&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: push() adiciona ao final</span>
+                    <span class="keyword">let</span> frutas <span class="operator">=</span> [<span class="string">"Maçã"</span>, <span class="string">"Banana"</span>, <span class="string">"Laranja"</span>];
+                    frutas.<span class="function">push</span>(<span class="string">"Morango"</span>);
+                    frutas.<span class="function">push</span>(<span class="string">"Abacaxi"</span>);
+                    <span class="function">console</span>.<span class="function">log</span>(frutas);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    ["Maçã", "Banana", "Laranja", "Morango", "Abacaxi"]
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta2" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(2)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(2)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback2" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "["Maçã", "Banana", "Laranja", "Morango", "Abacaxi"]" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                ["Maçã","Banana","Laranja","Morango","Abacaxi"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 3: POP -->
+            <div class="atividade" id="atv3">
+                <div>
+                    <span class="numero">3</span>
+                    <span class="titulo">Removendo com pop()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>frutas = ["Maçã", "Banana", "Laranja", "Uva"]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Remova o <strong>último</strong> elemento usando <code>pop()</code></li>
+                        <li>Remova o <strong>último</strong> elemento novamente usando <code>pop()</code></li>
+                        <li>Exiba o array atualizado no console</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv3&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: pop() remove o último elemento</span>
+                    <span class="keyword">let</span> frutas <span class="operator">=</span> [<span class="string">"Maçã"</span>, <span class="string">"Banana"</span>, <span class="string">"Laranja"</span>, <span class="string">"Uva"</span>];
+                    frutas.<span class="function">pop</span>();
+                    frutas.<span class="function">pop</span>();
+                    <span class="function">console</span>.<span class="function">log</span>(frutas);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    ["Maçã", "Banana"]
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta3" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(3)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(3)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback3" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "["Maçã", "Banana"]" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                ["Maçã","Banana"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 4: UNSHIFT E SHIFT -->
+            <div class="atividade" id="atv4">
+                <div>
+                    <span class="numero">4</span>
+                    <span class="titulo">unshift() e shift()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>cores = ["Vermelho", "Verde", "Azul"]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Adicione a cor <strong>"Amarelo"</strong> ao <strong>início</strong> usando <code>unshift()</code></li>
+                        <li>Adicione a cor <strong>"Roxo"</strong> ao <strong>início</strong> usando <code>unshift()</code></li>
+                        <li>Remova o <strong>primeiro</strong> elemento usando <code>shift()</code></li>
+                        <li>Exiba o array atualizado no console</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv4&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: unshift() adiciona ao início, shift() remove o primeiro</span>
+                    <span class="keyword">let</span> cores <span class="operator">=</span> [<span class="string">"Vermelho"</span>, <span class="string">"Verde"</span>, <span class="string">"Azul"</span>];
+                    cores.<span class="function">unshift</span>(<span class="string">"Amarelo"</span>);
+                    cores.<span class="function">unshift</span>(<span class="string">"Roxo"</span>);
+                    cores.<span class="function">shift</span>();
+                    <span class="function">console</span>.<span class="function">log</span>(cores);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    ["Amarelo", "Vermelho", "Verde", "Azul"]
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta4" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(4)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(4)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback4" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "["Amarelo", "Vermelho", "Verde", "Azul"]" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                ["Amarelo","Vermelho","Verde","Azul"]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 5: SPLICE -->
+            <div class="atividade" id="atv5">
+                <div>
+                    <span class="numero">5</span>
+                    <span class="titulo">Removendo com splice()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>numeros = [10, 20, 30, 40, 50, 60]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Remova <strong>2 elementos</strong> a partir do índice <strong>2</strong> usando <code>splice()</code></li>
+                        <li>Remova <strong>1 elemento</strong> a partir do índice <strong>0</strong> usando <code>splice()</code></li>
+                        <li>Exiba o array atualizado no console</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv5&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: splice(índice, quantidade) remove por posição</span>
+                    <span class="keyword">let</span> numeros <span class="operator">=</span> [<span class="number">10</span>, <span class="number">20</span>, <span class="number">30</span>, <span class="number">40</span>, <span class="number">50</span>, <span class="number">60</span>];
+                    numeros.<span class="function">splice</span>(<span class="number">2</span>, <span class="number">2</span>); <span class="comment">// remove 30 e 40</span>
+                    numeros.<span class="function">splice</span>(<span class="number">0</span>, <span class="number">1</span>); <span class="comment">// remove 10</span>
+                    <span class="function">console</span>.<span class="function">log</span>(numeros);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    [20, 50, 60]
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta5" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(5)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(5)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback5" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "[20, 50, 60]" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                [20,50,60]
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 6: INDEXOF -->
+            <div class="atividade" id="atv6">
+                <div>
+                    <span class="numero">6</span>
+                    <span class="titulo">Encontrando com indexOf()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Encontre o índice de <strong>"Pedro"</strong> usando <code>indexOf()</code></li>
+                        <li>Encontre o índice de <strong>"Ana"</strong> usando <code>indexOf()</code></li>
+                        <li>Exiba os índices encontrados no console</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv6&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: indexOf() retorna a posição do elemento</span>
+                    <span class="keyword">let</span> alunos <span class="operator">=</span> [<span class="string">"João"</span>, <span class="string">"Maria"</span>, <span class="string">"Pedro"</span>, <span class="string">"Ana"</span>, <span class="string">"Carlos"</span>];
+                    <span class="keyword">let</span> posPedro <span class="operator">=</span> alunos.<span class="function">indexOf</span>(<span class="string">"Pedro"</span>);
+                    <span class="keyword">let</span> posAna <span class="operator">=</span> alunos.<span class="function">indexOf</span>(<span class="string">"Ana"</span>);
+                    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Pedro está no índice:"</span> <span class="operator">+</span> posPedro);
+                    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Ana está no índice:"</span> <span class="operator">+</span> posAna);
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    Pedro está no índice:2<br>
+                    Ana está no índice:3
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta6" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(6)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(6)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback6" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "Pedro está no índice:2" - Correta</div><div class="resultado-item correct">✅ Linha 2: "Ana está no índice:3" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                Pedro está no índice:2
+Ana está no índice:3
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATIVIDADE 7: FOREACH -->
+            <div class="atividade" id="atv7">
+                <div>
+                    <span class="numero">7</span>
+                    <span class="titulo">Percorrendo com forEach()</span>
+                </div>
+
+                <div class="enunciado">
+                    <p><strong>📌 Enunciado:</strong></p>
+                    <p>Partindo do array <code>nomes = ["Ana", "João", "Maria", "Pedro"]</code>:</p>
+                    <ul style="margin: 8px 0 8px 20px;">
+                        <li>Use o método <code>forEach()</code> para exibir cada nome no console</li>
+                        <li>Exiba também o índice de cada elemento</li>
+                    </ul>
+
+                    <div class="highlight-box blue" style="margin-top: 8px;">
+                        🔗 <strong>Link útil:</strong>
+                        <button class="btn btn-sm" onclick="abrirOneCompiler(&#39;atv7&#39;)" style="margin-left:8px;">
+                            ▶️ Abrir no OneCompiler
+                        </button>
+                    </div>
+                </div>
+
+                <div class="exemplo-codigo">
+                    <span class="comment">// Dica: forEach() percorre todos os elementos</span>
+                    <span class="keyword">let</span> nomes <span class="operator">=</span> [<span class="string">"Ana"</span>, <span class="string">"João"</span>, <span class="string">"Maria"</span>, <span class="string">"Pedro"</span>];
+                    nomes.<span class="function">forEach</span>(<span class="keyword">function</span>(nome, indice) {
+                        <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Índice "</span> <span class="operator">+</span> indice <span class="operator">+</span> <span class="string">": "</span> <span class="operator">+</span> nome);
+                    });
+                </div>
+
+                <div class="saida-esperada">
+                    <strong>✅ Saída esperada:</strong><br>
+                    Índice 0: Ana<br>
+                    Índice 1: João<br>
+                    Índice 2: Maria<br>
+                    Índice 3: Pedro
+                </div>
+
+                <div class="campo-resposta">
+                    <label>📋 Cole aqui a saída do console:</label>
+                    <textarea id="resposta7" placeholder="Cole a saída do OneCompiler aqui..." class="correct" disabled=""></textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-sm" onclick="verificarAtividade(7)">✅ Verificar</button>
+                    <button class="btn btn-sm btn-secondary" onclick="limparResposta(7)">🔄 Limpar</button>
+                </div>
+
+                <div id="feedback7" style="margin-top: 8px;">
+                    <div class="highlight-box green" style="margin-top: 8px;">
+                        <strong>🎉 Perfeito! Todas as linhas estão corretas!</strong>
+                        <div style="margin-top: 4px;"><div class="resultado-item correct">✅ Linha 1: "Índice 0: Ana" - Correta</div><div class="resultado-item correct">✅ Linha 2: "Índice 1: João" - Correta</div><div class="resultado-item correct">✅ Linha 3: "Índice 2: Maria" - Correta</div><div class="resultado-item correct">✅ Linha 4: "Índice 3: Pedro" - Correta</div></div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                Índice 0: Ana
+Índice 1: João
+Índice 2: Maria
+Índice 3: Pedro
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÕES GERAIS -->
+            <div style="text-align: center; margin-top: 20px;" class="no-print">
+                <button class="btn" onclick="verificarTodas()">✅ Verificar todas</button>
+                <button class="btn btn-secondary" onclick="limparTodas()">🔄 Limpar todas</button>
+                <button class="btn btn-danger" onclick="recomecar()">🔁 Recomeçar</button>
+            </div>
+
+            <!-- RESULTADO GERAL -->
+            <div class="result-box show" id="resultadoGeral">
+                <h2>📊 Resultado Final</h2>
+                <div class="score" id="pontuacaoGeral">7 / 7</div>
+                <div id="feedbackGeral"><div class="resultado-item correct">✅ Atividade 1 - Correta</div><div class="resultado-item correct">✅ Atividade 2 - Correta</div><div class="resultado-item correct">✅ Atividade 3 - Correta</div><div class="resultado-item correct">✅ Atividade 4 - Correta</div><div class="resultado-item correct">✅ Atividade 5 - Correta</div><div class="resultado-item correct">✅ Atividade 6 - Correta</div><div class="resultado-item correct">✅ Atividade 7 - Correta</div></div>
+                <div style="margin-top: 15px;" class="no-print">
+                    <button class="btn btn-success" onclick="window.print()">🖨️ Imprimir Resultado (PDF)</button>
+                    <button class="btn btn-danger" onclick="recomecar()">🔁 Recomeçar</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ============================================================
+        FOOTER
+        ============================================================ -->
+        <div class="footer no-print">
+            <p>🛠️ TEMA 6 - Atividades Práticas | Arrays em JavaScript</p>
+            <p>📦 Pratique com OneCompiler e teste seus conhecimentos!</p>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+    BOTÃO TOPO
+    ============================================================ -->
+    <button class="btn-top no-print" onclick="window.scrollTo({top: 0, behavior: &#39;smooth&#39;})">⬆️ Topo</button>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // ABRIR ONECOMPILER
+        // ============================================================
+        function abrirOneCompiler(atividade) {
+            const codigos = {
+                atv1: `// ATIVIDADE 1: Criando um Array de Frutas
+        let frutas = ["Maçã", "Banana", "Laranja", "Uva"];
+        console.log(frutas);`,
+
+                atv2: `// ATIVIDADE 2: Adicionando com push()
+        let frutas = ["Maçã", "Banana", "Laranja"];
+        frutas.push("Morango");
+        frutas.push("Abacaxi");
+        console.log(frutas);`,
+
+                atv3: `// ATIVIDADE 3: Removendo com pop()
+        let frutas = ["Maçã", "Banana", "Laranja", "Uva"];
+        frutas.pop();
+        frutas.pop();
+        console.log(frutas);`,
+
+                atv4: `// ATIVIDADE 4: unshift() e shift()
+        let cores = ["Vermelho", "Verde", "Azul"];
+        cores.unshift("Amarelo");
+        cores.unshift("Roxo");
+        cores.shift();
+        console.log(cores);`,
+
+                atv5: `// ATIVIDADE 5: Removendo com splice()
+        let numeros = [10, 20, 30, 40, 50, 60];
+        numeros.splice(2, 2);
+        numeros.splice(0, 1);
+        console.log(numeros);`,
+
+                atv6: `// ATIVIDADE 6: Encontrando com indexOf()
+        let alunos = ["João", "Maria", "Pedro", "Ana", "Carlos"];
+        let posPedro = alunos.indexOf("Pedro");
+        let posAna = alunos.indexOf("Ana");
+        console.log("Pedro está no índice:" + posPedro);
+        console.log("Ana está no índice:" + posAna);`,
+
+                atv7: `// ATIVIDADE 7: Percorrendo com forEach()
+        let nomes = ["Ana", "João", "Maria", "Pedro"];
+        nomes.forEach(function(nome, indice) {
+            console.log("Índice " + indice + ": " + nome);
+        });`
+            };
+
+            const url = 'https://onecompiler.com/javascript?code=' + encodeURIComponent(codigos[atividade]);
+            window.open(url, '_blank');
+        }
+
+        // ============================================================
+        // FUNÇÃO DE NORMALIZAÇÃO INTELIGENTE
+        // ============================================================
+        function normalizar(texto) {
+            return texto
+                .trim()
+                // Remove espaços extras entre elementos
+                .replace(/\s*,\s*/g, ',')
+                // Remove espaço após [ e antes de ]
+                .replace(/\[\s*/g, '[')
+                .replace(/\s*\]/g, ']')
+                // Remove espaços extras
+                .replace(/\s+/g, ' ')
+                // Substitui aspas simples por duplas
+                .replace(/'/g, '"')
+                // Remove espaços entre colchetes e conteúdo
+                .replace(/\[\s*"/g, '["')
+                .replace(/"\s*\]/g, '"]')
+                // Remove espaço entre , e "
+                .replace(/,\s*"/g, ', "')
+                // Normaliza espaços em string com múltiplas linhas
+                .trim();
+        }
+
+        // ============================================================
+        // GABARITO DAS ATIVIDADES (já normalizados)
+        // ============================================================
+        const gabarito = {
+            1: {
+                saidas: ['["Maçã","Banana","Laranja","Uva"]'],
+                normalize: normalizar
+            },
+            2: {
+                saidas: ['["Maçã","Banana","Laranja","Morango","Abacaxi"]'],
+                normalize: normalizar
+            },
+            3: {
+                saidas: ['["Maçã","Banana"]'],
+                normalize: normalizar
+            },
+            4: {
+                saidas: ['["Amarelo","Vermelho","Verde","Azul"]'],
+                normalize: normalizar
+            },
+            5: {
+                saidas: ['[20,50,60]'],
+                normalize: normalizar
+            },
+            6: {
+                saidas: ['Pedro está no índice:2', 'Ana está no índice:3'],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            },
+            7: {
+                saidas: ['Índice 0: Ana', 'Índice 1: João', 'Índice 2: Maria', 'Índice 3: Pedro'],
+                normalize: function(texto) {
+                    return texto.trim().replace(/\s+/g, ' ');
+                }
+            }
+        };
+
+        // ============================================================
+        // VERIFICAR ATIVIDADE INDIVIDUAL
+        // ============================================================
+        function verificarAtividade(num) {
+            const textarea = document.getElementById('resposta' + num);
+            const feedback = document.getElementById('feedback' + num);
+            const resposta = textarea.value.trim();
+
+            if (resposta === '') {
+                feedback.innerHTML = '<div class="highlight-box orange">⚠️ Cole a saída do console antes de verificar!</div>';
+                return;
+            }
+
+            const gab = gabarito[num];
+            const linhas = resposta.split('\n').filter(line => line.trim() !== '');
+            const linhasNormalizadas = linhas.map(gab.normalize);
+            const esperadoNormalizado = gab.saidas.map(gab.normalize);
+
+            let corretas = 0;
+            let resultadoHTML = '';
+
+            for (let i = 0; i < esperadoNormalizado.length; i++) {
+                const linhaAtual = linhasNormalizadas[i] || '';
+                const isCorrect = linhaAtual === esperadoNormalizado[i];
+
+                if (isCorrect) {
+                    corretas++;
+                    resultadoHTML += `<div class="resultado-item correct">✅ Linha ${i+1}: "${linhas[i] || ''}" - Correta</div>`;
+                } else {
+                    resultadoHTML +=
+                        `<div class="resultado-item wrong">❌ Linha ${i+1}: "${linhas[i] || ''}" - Incorreta (esperado: "${gab.saidas[i]}")</div>`;
+                }
+            }
+
+            if (linhas.length > esperadoNormalizado.length) {
+                for (let i = esperadoNormalizado.length; i < linhas.length; i++) {
+                    resultadoHTML +=
+                        `<div class="resultado-item wrong">⚠️ Linha ${i+1}: "${linhas[i]}" - Extra (não esperado)</div>`;
+                }
+            }
+
+            const total = esperadoNormalizado.length;
+            const percentual = Math.round((corretas / total) * 100);
+
+            let status = '';
+            let cor = '';
+            if (percentual === 100 && linhas.length === total) {
+                status = '🎉 Perfeito! Todas as linhas estão corretas!';
+                cor = 'green';
+                textarea.className = 'correct';
+            } else if (percentual >= 50) {
+                status = `💪 Quase lá! Você acertou ${corretas} de ${total} linhas.`;
+                cor = 'blue';
+                textarea.className = '';
+            } else {
+                status = `📚 Continue praticando! Você acertou ${corretas} de ${total} linhas.`;
+                cor = 'orange';
+                textarea.className = 'wrong';
+            }
+
+            const sugestao = gab.saidas.join('\n');
+
+            feedback.innerHTML = `
+                    <div class="highlight-box ${cor}" style="margin-top: 8px;">
+                        <strong>${status}</strong>
+                        <div style="margin-top: 4px;">${resultadoHTML}</div>
+                        <div style="margin-top: 8px; font-size: 0.85rem;">
+                            💡 <strong>Sugestão de saída:</strong>
+                            <div style="background: #f0f0f0; color: #1a1a2e; padding: 8px 12px; border-radius: 6px; font-family: monospace; margin-top: 4px; font-size: 0.8rem; border: 1px solid #dee2e6;">
+                                ${sugestao}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            textarea.disabled = true;
+            textarea.classList.add('disabled');
+        }
+
+        // ============================================================
+        // VERIFICAR TODAS
+        // ============================================================
+        function verificarTodas() {
+            let total = 0;
+            let acertos = 0;
+            let feedbackHTML = '';
+
+            for (let i = 1; i <= 7; i++) {
+                const textarea = document.getElementById('resposta' + i);
+                const resposta = textarea.value.trim();
+
+                if (resposta === '') {
+                    feedbackHTML += `<div class="resultado-item wrong">❌ Atividade ${i} - Não respondida</div>`;
+                    continue;
+                }
+
+                total++;
+                const gab = gabarito[i];
+                const linhas = resposta.split('\n').filter(line => line.trim() !== '');
+                const linhasNormalizadas = linhas.map(gab.normalize);
+                const esperadoNormalizado = gab.saidas.map(gab.normalize);
+
+                let corretas = 0;
+                for (let j = 0; j < esperadoNormalizado.length; j++) {
+                    if (linhasNormalizadas[j] === esperadoNormalizado[j]) {
+                        corretas++;
+                    }
+                }
+
+                const percentual = Math.round((corretas / esperadoNormalizado.length) * 100);
+                if (percentual === 100 && linhas.length === esperadoNormalizado.length) {
+                    acertos++;
+                    feedbackHTML += `<div class="resultado-item correct">✅ Atividade ${i} - Correta</div>`;
+                } else {
+                    feedbackHTML +=
+                        `<div class="resultado-item wrong">❌ Atividade ${i} - Incorreta (${corretas}/${esperadoNormalizado.length} linhas corretas)</div>`;
+                }
+
+                textarea.disabled = true;
+                textarea.classList.add('disabled');
+                if (percentual === 100 && linhas.length === esperadoNormalizado.length) {
+                    textarea.className = 'correct';
+                } else {
+                    textarea.className = 'wrong';
+                }
+            }
+
+            document.getElementById('pontuacaoGeral').textContent = acertos + ' / ' + total;
+            document.getElementById('feedbackGeral').innerHTML = feedbackHTML;
+            document.getElementById('resultadoGeral').classList.add('show');
+
+            document.getElementById('resultadoGeral').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // LIMPAR RESPOSTA INDIVIDUAL
+        // ============================================================
+        function limparResposta(num) {
+            const textarea = document.getElementById('resposta' + num);
+            const feedback = document.getElementById('feedback' + num);
+
+            textarea.value = '';
+            textarea.disabled = false;
+            textarea.className = '';
+            textarea.classList.remove('correct', 'wrong', 'disabled');
+            feedback.innerHTML = '';
+        }
+
+        // ============================================================
+        // LIMPAR TODAS
+        // ============================================================
+        function limparTodas() {
+            for (let i = 1; i <= 7; i++) {
+                limparResposta(i);
+            }
+            document.getElementById('resultadoGeral').classList.remove('show');
+        }
+
+        // ============================================================
+        // RECOMEÇAR
+        // ============================================================
+        function recomecar() {
+            if (confirm('🔁 Tem certeza que deseja recomeçar? Todas as respostas serão apagadas.')) {
+                limparTodas();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ============================================================
+        // PERMITE PASTAR NO TEXTAREA
+        // ============================================================
+        document.querySelectorAll('.campo-resposta textarea').forEach(textarea => {
+            textarea.addEventListener('paste', function(e) {
+                setTimeout(() => {
+                    this.value = this.value.trim();
+                }, 100);
+            });
+        });
+    </script>
+
+
+</body></html>
